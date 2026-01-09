@@ -1,0 +1,23 @@
+.company-hero {
+  background: linear-gradient(to right, #6c98db, #0b2346);
+  color: white;
+  padding: 80px 0;
+}
+
+.company-hero h1 {
+  font-size: 3rem;
+  font-weight: 700;
+}
+
+.company-mission {
+  background-color: #e5e7eb;
+}
+
+.feature-box {
+  background: linear-gradient(to right, #6c98db, #0b2346);
+  padding: 25px;
+  border-radius: 10px;
+  box-shadow: 0 5px 20px rgba(0, 0, 0, 0.05);
+  cursor: pointer;
+}
+

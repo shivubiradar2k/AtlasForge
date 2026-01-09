@@ -1,0 +1,36 @@
+.services-hero {
+  background: linear-gradient(to right, #6c98db, #0b2346);
+  color: white;
+  padding: 80px 0;
+}
+
+.service-card {
+  background: #a4b7dd;
+  padding: 25px;
+  border-radius: 10px;
+  height: 100%;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.06);
+  transition: transform 0.3s ease;
+}
+
+.service-card:hover {
+  transform: translateY(-5px);
+}
+
+.services-process {
+  background-color: #e5e7eb;
+}
+
+.process-step span {
+  display: inline-block;
+  background: #0d6efd;
+  color: white;
+  padding: 10px 14px;
+  border-radius: 50%;
+  margin-bottom: 10px;
+}
+
+.services-cta {
+  background-color: #111;
+  color: white;
+}
