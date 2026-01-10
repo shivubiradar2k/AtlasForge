@@ -2,16 +2,24 @@ import express from "express";
 import cors from "cors";
 import nodemailer from "nodemailer";
 import dotenv from "dotenv";
+import path from "path";
+import { fileURLToPath } from "url";
 
 dotenv.config();
 
 const app = express();
 
+// Needed for ES Modules (__dirname replacement)
+const __filename = fileURLToPath(import.meta.url);
+const __dirname = path.dirname(__filename);
+
 // Middleware
 app.use(cors());
 app.use(express.json());
 
-// Email transporter (GMAIL SMTP - STABLE)
+// ---------------- EMAIL CONFIG ----------------
+
+// Gmail SMTP transporter
 const transporter = nodemailer.createTransport({
   host: "smtp.gmail.com",
   port: 465,
@@ -23,13 +31,15 @@ const transporter = nodemailer.createTransport({
 });
 
 // Verify email configuration
-transporter.verify((error, success) => {
+transporter.verify((error) => {
   if (error) {
     console.error("❌ Email config error:", error);
   } else {
     console.log("✅ Email server ready");
   }
 });
+
+// ---------------- API ROUTES ----------------
 
 // Contact API
 app.post("/api/contact", async (req, res) => {
@@ -44,7 +54,7 @@ app.post("/api/contact", async (req, res) => {
 
   try {
     await transporter.sendMail({
-      from: `"AtalsForge Website" <${process.env.EMAIL_USER}>`,
+      from: `"AtlasForge Website" <${process.env.EMAIL_USER}>`,
       to: process.env.RECEIVER_EMAIL,
       subject: "📩 New Contact Form Submission",
       html: `
@@ -54,7 +64,7 @@ app.post("/api/contact", async (req, res) => {
         <p><strong>Message:</strong></p>
         <p>${message}</p>
         <hr />
-        <p>Sent from AtalsForge website</p>
+        <p>Sent from AtlasForge website</p>
       `,
     });
 
@@ -71,13 +81,19 @@ app.post("/api/contact", async (req, res) => {
   }
 });
 
-// Test route (optional)
-app.get("/", (req, res) => {
-  res.send("AtalsForge backend is running 🚀");
+// ---------------- FRONTEND SERVING ----------------
+
+// Serve Vite frontend build
+app.use(express.static(path.join(__dirname, "../dist")));
+
+// Fallback for SPA routing
+app.get("*", (req, res) => {
+  res.sendFile(path.join(__dirname, "../dist/index.html"));
 });
 
-// Start server
-const PORT = process.env.PORT || 5000;
+// ---------------- START SERVER ----------------
+
+const PORT = process.env.PORT || 10000;
 app.listen(PORT, () => {
   console.log(`🚀 Server running on port ${PORT}`);
 });
